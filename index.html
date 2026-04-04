@@ -74,11 +74,10 @@
         h3 { font-size: 1.25rem; }
         h4 { font-size: 1.125rem; }
         
-        /* ==================== HEADER ==================== */
+        /* ==================== HEADER MODERNO ==================== */
         .header {
             background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
             color: white;
-            padding: 1rem;
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -88,21 +87,22 @@
         .header-content {
             max-width: 1200px;
             margin: 0 auto;
+            padding: 1rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 1rem;
         }
         
         .logo {
             display: flex;
             align-items: center;
             gap: 0.75rem;
+            cursor: pointer;
         }
         
         .logo-icon {
-            font-size: 2rem;
+            font-size: 1.75rem;
         }
         
         .logo-text h1 {
@@ -112,9 +112,48 @@
         }
         
         .logo-text p {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             opacity: 0.9;
-            margin-top: 0.25rem;
+            margin-top: 0.2rem;
+        }
+        
+        /* Navegação Desktop */
+        .nav-desktop {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+        
+        .nav-link {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+        
+        .nav-link.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
         }
         
         .user-info {
@@ -122,7 +161,7 @@
             align-items: center;
             gap: 1rem;
             background: rgba(255,255,255,0.15);
-            padding: 0.5rem 1rem;
+            padding: 0.4rem 1rem;
             border-radius: 50px;
             backdrop-filter: blur(10px);
         }
@@ -136,7 +175,7 @@
             background: rgba(255,255,255,0.2);
             color: white;
             border: none;
-            padding: 0.5rem 1rem;
+            padding: 0.4rem 1rem;
             border-radius: 50px;
             cursor: pointer;
             font-size: 0.85rem;
@@ -146,14 +185,121 @@
         
         .btn-logout:hover {
             background: rgba(255,255,255,0.3);
-            transform: scale(1.02);
+        }
+        
+        /* Menu Hambúrguer - Mobile */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+        
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 5px 0;
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+        
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            z-index: 999;
+            padding: 5rem 1.5rem 1.5rem;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            overflow-y: auto;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+            display: block;
+        }
+        
+        .mobile-nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .mobile-nav-link {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            width: 100%;
+            text-align: left;
+        }
+        
+        .mobile-nav-link:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateX(5px);
+        }
+        
+        .mobile-user-info {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .mobile-user-name {
+            color: white;
+            font-weight: 500;
+        }
+        
+        .mobile-btn-logout {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        
+        /* Overlay do menu */
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+        }
+        
+        .menu-overlay.open {
+            display: block;
         }
         
         /* ==================== CONTAINER PRINCIPAL ==================== */
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 1rem;
+            padding: 1.5rem;
         }
         
         /* ==================== CARDS ==================== */
@@ -183,41 +329,6 @@
         
         .card-header-icon {
             font-size: 1.75rem;
-        }
-        
-        /* ==================== TABS ==================== */
-        .tabs {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-            overflow-x: auto;
-            padding-bottom: 0.5rem;
-            scrollbar-width: thin;
-        }
-        
-        .tab-btn {
-            background: white;
-            border: none;
-            padding: 0.75rem 1.25rem;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: var(--transition);
-            color: var(--gray-700);
-            white-space: nowrap;
-            box-shadow: var(--shadow-sm);
-        }
-        
-        .tab-btn.active {
-            background: var(--primary);
-            color: white;
-            transform: scale(1.02);
-        }
-        
-        .tab-btn:hover:not(.active) {
-            background: var(--primary-soft);
-            transform: translateY(-2px);
         }
         
         /* ==================== FORMULÁRIO ==================== */
@@ -371,8 +482,6 @@
             text-align: left;
             font-weight: 600;
             color: var(--primary-dark);
-            position: sticky;
-            top: 0;
         }
         
         td {
@@ -628,14 +737,20 @@
         
         /* ==================== RESPONSIVIDADE ==================== */
         @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                text-align: center;
+            .nav-desktop {
+                display: none;
+            }
+            
+            .hamburger {
+                display: block;
             }
             
             .user-info {
-                width: 100%;
-                justify-content: center;
+                display: none;
+            }
+            
+            .container {
+                padding: 1rem;
             }
             
             .card {
@@ -653,15 +768,6 @@
             
             .btn {
                 width: 100%;
-            }
-            
-            .tabs {
-                gap: 0.25rem;
-            }
-            
-            .tab-btn {
-                padding: 0.5rem 1rem;
-                font-size: 0.8rem;
             }
             
             th, td {
@@ -693,31 +799,11 @@
             }
         }
         
-        /* Foco visível para navegação por teclado */
         :focus-visible {
             outline: 3px solid var(--primary);
             outline-offset: 2px;
         }
         
-        /* Texto para leitores de tela */
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border-width: 0;
-        }
-        
-        /* Aumentar contraste para texto */
-        .text-high-contrast {
-            color: var(--gray-900);
-        }
-        
-        /* Botão de aumentar fonte */
         .font-size-control {
             position: fixed;
             bottom: 1rem;
@@ -740,27 +826,66 @@
         .font-size-control:hover {
             transform: scale(1.05);
         }
+        
+        /* Esconder conteúdo das tabs */
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
     </style>
 </head>
 <body>
-    <!-- Botão de acessibilidade para aumentar fonte -->
-    <div class="font-size-control" onclick="aumentarFonte()" title="Aumentar tamanho da fonte">A+</div>
-    
+     
     <div class="header" id="header" style="display: none;">
         <div class="header-content">
-            <div class="logo">
+            <div class="logo" onclick="showTab('form')">
                 <span class="logo-icon">🏠</span>
                 <div class="logo-text">
                     <h1>Programa Social</h1>
                     <p>Assistência Social e Cidadania</p>
                 </div>
             </div>
-            <div class="user-info">
-                <span class="user-name" id="userName">Usuário</span>
-                <button class="btn-logout" onclick="logout()">Sair</button>
+            
+            <!-- Navegação Desktop -->
+            <div class="nav-desktop">
+                <ul class="nav-links">
+                    <li><button class="nav-link" data-tab="form">📝 Novo Cadastro</button></li>
+                    <li><button class="nav-link" data-tab="list">📋 Lista de Inscrições</button></li>
+                    <li><button class="nav-link" data-tab="admin" id="adminNavDesktop" style="display: none;">👑 Administração</button></li>
+                    <li><button class="nav-link" data-tab="stats">📊 Estatísticas</button></li>
+                </ul>
+                <div class="user-info">
+                    <span class="user-name" id="userName">Usuário</span>
+                    <button class="btn-logout" onclick="logout()">Sair</button>
+                </div>
             </div>
+            
+            <!-- Botão Hambúrguer Mobile -->
+            <button class="hamburger" id="hamburgerBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </div>
+    
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-links">
+            <li><button class="mobile-nav-link" data-tab="form">📝 Novo Cadastro</button></li>
+            <li><button class="mobile-nav-link" data-tab="list">📋 Lista de Inscrições</button></li>
+            <li><button class="mobile-nav-link" data-tab="admin" id="adminNavMobile" style="display: none;">👑 Administração</button></li>
+            <li><button class="mobile-nav-link" data-tab="stats">📊 Estatísticas</button></li>
+        </ul>
+        <div class="mobile-user-info">
+            <span class="mobile-user-name" id="mobileUserName">Usuário</span>
+            <button class="mobile-btn-logout" onclick="logout()">Sair</button>
+        </div>
+    </div>
+    <div class="menu-overlay" id="menuOverlay"></div>
 
     <div class="container" id="loginContainer">
         <div class="card" style="max-width: 450px; margin: 2rem auto;">
@@ -791,14 +916,7 @@
 
     <div id="mainContainer" style="display: none;">
         <div class="container">
-            <div class="tabs">
-                <button class="tab-btn active" data-tab="form">📝 Novo Cadastro</button>
-                <button class="tab-btn" data-tab="list">📋 Lista de Inscrições</button>
-                <button class="tab-btn" data-tab="admin" id="adminTab" style="display: none;">👑 Administração</button>
-                <button class="tab-btn" data-tab="stats">📊 Estatísticas</button>
-            </div>
-
-            <!-- Aba de Formulário -->
+            <!-- Conteúdo das abas -->
             <div id="tabForm" class="tab-content">
                 <div class="card">
                     <div class="card-header">
@@ -1071,7 +1189,7 @@
             </div>
 
             <!-- Aba de Lista -->
-            <div id="tabList" class="tab-content" style="display: none;">
+            <div id="tabList" class="tab-content">
                 <div class="card">
                     <div class="card-header">
                         <span class="card-header-icon">📋</span>
@@ -1099,7 +1217,7 @@
             </div>
 
             <!-- Aba Admin -->
-            <div id="tabAdmin" class="tab-content" style="display: none;">
+            <div id="tabAdmin" class="tab-content">
                 <div class="stats-grid" id="adminStatsGrid">
                     <div class="stat-card">
                         <h3>Total de Inscrições</h3>
@@ -1149,7 +1267,7 @@
             </div>
 
             <!-- Aba Estatísticas -->
-            <div id="tabStats" class="tab-content" style="display: none;">
+            <div id="tabStats" class="tab-content">
                 <div class="stats-grid" id="statsGrid"></div>
                 
                 <div class="card">
@@ -1192,13 +1310,14 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script>
-        // ==================== SISTEMA COMPLETO (TODAS FUNCIONALIDADES MANTIDAS) ====================
+        // ==================== SISTEMA COMPLETO ====================
         
         let currentUser = null;
         let inscricoes = [];
         let chartRenda = null;
         let chartEscolaridade = null;
         let currentFontSize = 16;
+        let menuOpen = false;
         
         // Inicialização
         document.addEventListener('DOMContentLoaded', () => {
@@ -1216,13 +1335,34 @@
                 document.getElementById('beneficiosDiv').style.display = e.target.value === 'true' ? 'block' : 'none';
             });
             
-            // Tabs
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const tabName = btn.getAttribute('data-tab');
-                    showTab(tabName);
+            // Menu Hamburguer
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuOverlay = document.getElementById('menuOverlay');
+            
+            if (hamburgerBtn) {
+                hamburgerBtn.addEventListener('click', () => {
+                    menuOpen = !menuOpen;
+                    if (menuOpen) {
+                        mobileMenu.classList.add('open');
+                        menuOverlay.classList.add('open');
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        mobileMenu.classList.remove('open');
+                        menuOverlay.classList.remove('open');
+                        document.body.style.overflow = '';
+                    }
                 });
-            });
+            }
+            
+            if (menuOverlay) {
+                menuOverlay.addEventListener('click', () => {
+                    menuOpen = false;
+                    mobileMenu.classList.remove('open');
+                    menuOverlay.classList.remove('open');
+                    document.body.style.overflow = '';
+                });
+            }
         });
         
         function setupEventListeners() {
@@ -1235,6 +1375,27 @@
                 e.preventDefault();
                 salvarInscricao();
             });
+            
+            // Navegação Desktop
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabName = btn.getAttribute('data-tab');
+                    showTab(tabName);
+                });
+            });
+            
+            // Navegação Mobile
+            document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabName = btn.getAttribute('data-tab');
+                    showTab(tabName);
+                    // Fechar menu
+                    document.getElementById('mobileMenu').classList.remove('open');
+                    document.getElementById('menuOverlay').classList.remove('open');
+                    document.body.style.overflow = '';
+                    menuOpen = false;
+                });
+            });
         }
         
         // ==================== ACESSIBILIDADE ====================
@@ -1246,7 +1407,6 @@
             }
         }
         
-        // Carregar preferência de fonte
         const savedFontSize = localStorage.getItem('fontSize');
         if (savedFontSize) {
             currentFontSize = parseInt(savedFontSize);
@@ -1299,13 +1459,16 @@
                 document.getElementById('mainContainer').style.display = 'block';
                 document.getElementById('header').style.display = 'block';
                 document.getElementById('userName').innerText = user.nome || user.email;
+                document.getElementById('mobileUserName').innerText = user.nome || user.email;
                 
                 if (user.role === 'admin') {
-                    document.getElementById('adminTab').style.display = 'inline-block';
+                    document.getElementById('adminNavDesktop').style.display = 'inline-block';
+                    document.getElementById('adminNavMobile').style.display = 'block';
                 }
                 
                 atualizarListas();
                 atualizarEstatisticas();
+                showTab('form');
                 mostrarAlerta('loginAlert', 'Login realizado com sucesso!', 'success');
             } else {
                 mostrarAlerta('loginAlert', 'E-mail ou senha incorretos!', 'error');
@@ -1345,6 +1508,13 @@
             document.getElementById('header').style.display = 'none';
             document.getElementById('loginEmail').value = '';
             document.getElementById('loginSenha').value = '';
+            // Fechar menu se estiver aberto
+            if (menuOpen) {
+                document.getElementById('mobileMenu').classList.remove('open');
+                document.getElementById('menuOverlay').classList.remove('open');
+                document.body.style.overflow = '';
+                menuOpen = false;
+            }
         }
         
         function verificarSessao() {
@@ -1355,13 +1525,16 @@
                 document.getElementById('mainContainer').style.display = 'block';
                 document.getElementById('header').style.display = 'block';
                 document.getElementById('userName').innerText = currentUser.nome || currentUser.email;
+                document.getElementById('mobileUserName').innerText = currentUser.nome || currentUser.email;
                 
                 if (currentUser.role === 'admin') {
-                    document.getElementById('adminTab').style.display = 'inline-block';
+                    document.getElementById('adminNavDesktop').style.display = 'inline-block';
+                    document.getElementById('adminNavMobile').style.display = 'block';
                 }
                 
                 atualizarListas();
                 atualizarEstatisticas();
+                showTab('form');
             }
         }
         
@@ -1552,7 +1725,6 @@
             
             inscricoes.forEach(inscricao => {
                 const row = tbody.insertRow();
-                const statusClass = `badge-${inscricao.status.toLowerCase()}`;
                 row.innerHTML = `
                     <td><strong>${inscricao.nomeCompleto}</strong></td>
                     <td>${inscricao.cpf}</td>
@@ -1691,7 +1863,6 @@
                 const { jsPDF } = window.jspdf;
                 const doc = new jsPDF();
                 
-                // Header com logo
                 doc.setFillColor(0, 91, 150);
                 doc.rect(0, 0, 210, 40, 'F');
                 doc.setTextColor(255, 255, 255);
@@ -1707,7 +1878,6 @@
                 
                 let y = 50;
                 
-                // Dados Pessoais
                 doc.setFillColor(230, 243, 255);
                 doc.rect(20, y - 5, 170, 8, 'F');
                 doc.setFontSize(12);
@@ -1726,7 +1896,6 @@
                 doc.text(`Telefone: ${inscricao.telefone || 'Não informado'} | E-mail: ${inscricao.email || 'Não informado'}`, 20, y);
                 y += 12;
                 
-                // Endereço
                 doc.setFillColor(230, 243, 255);
                 doc.rect(20, y - 5, 170, 8, 'F');
                 doc.setFontSize(12);
@@ -1743,7 +1912,6 @@
                 doc.text(`CEP: ${inscricao.cep}`, 20, y);
                 y += 12;
                 
-                // Dados Socioeconômicos
                 doc.setFillColor(230, 243, 255);
                 doc.rect(20, y - 5, 170, 8, 'F');
                 doc.setFontSize(12);
@@ -1760,7 +1928,6 @@
                 doc.text(`Escolaridade: ${inscricao.escolaridade} | Situação: ${inscricao.situacaoTrabalho}`, 20, y);
                 y += 12;
                 
-                // Status
                 doc.setFillColor(230, 243, 255);
                 doc.rect(20, y - 5, 170, 8, 'F');
                 doc.setFontSize(12);
@@ -1841,7 +2008,6 @@
                 </div>
             `;
             
-            // Gráficos
             const salarioMinimo = 1412;
             const rendaPorFaixa = {
                 'Até 1 SM': 0,
@@ -1991,10 +2157,10 @@
         // ==================== UTILITÁRIOS ====================
         
         function showTab(tabName) {
-            document.querySelectorAll('.tab-content').forEach(tab => tab.style.display = 'none');
-            document.getElementById(`tab${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`).style.display = 'block';
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(`tab${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`).classList.add('active');
             
-            document.querySelectorAll('.tab-btn').forEach(btn => {
+            document.querySelectorAll('.nav-link').forEach(btn => {
                 if (btn.getAttribute('data-tab') === tabName) {
                     btn.classList.add('active');
                 } else {
@@ -2023,7 +2189,6 @@
             document.getElementById('modal').style.display = 'none';
         }
         
-        // Máscaras
         function mascaraCPF(e) {
             let value = e.target.value.replace(/\D/g, '');
             if (value.length <= 11) {
